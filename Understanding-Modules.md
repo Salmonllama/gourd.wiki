@@ -7,7 +7,8 @@ Modules can be created in two ways:
 Using `NewModule()`:
 ```go
 // Using NewModule() is the preferred way of creating a module
-// It automatically creates a module with a NilInhibitor that can be overwritten later, if desired
+// It automatically creates a module with a NilInhibitor 
+// This can be overwritten later, if desired
 GeneralModule := gourd.NewModule("General")
 ```
 
@@ -16,7 +17,8 @@ Explicitly Creating a Module:
 GeneralModule := &gourd.Module{
     // Sets the module's name to "General"
     Name:      "General", 
-    // NilInhibitor is an inhibitor that does not restrict usage; any command can be invoked by anyone.
+    // NilInhibitor is an inhibitor that does not restrict usage.
+    // Any command can be invoked by anyone.
     Inhibitor: gourd.NilInhibitor{},
 }
 ```
