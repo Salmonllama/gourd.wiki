@@ -1,7 +1,26 @@
 # Understanding Modules
+Modules are the core of Gourd's concept and contain commands, and an inhibitor. The inhibitor is used to inhibit command usage, and is applied to the entire module.
 
-## Modules
+## Creating a Module
+Modules can be created in two ways:
 
-## Module Inhibitors
+Using `NewModule()`:
+`
+// Using NewModule() is the preferred way of creating a module
+// It automatically creates a module with a NilInhibitor that can be overwritten later, if desired
+GeneralModule := gourd.NewModule("General")
+`
 
-## Module Commands
+Explicitly Creating a Module:
+`
+GeneralModule := &gourd.Module{
+    // Sets the module's name to "General"
+    Name:      "General", 
+    // NilInhibitor is an inhibitor that does not restrict usage; any command can be invoked by anyone.
+    Inhibitor: gourd.NilInhibitor{},
+}
+`
+
+## Creating an Inhibitor
+
+## Adding Commands
