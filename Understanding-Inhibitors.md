@@ -33,6 +33,9 @@ TestModule := &gourd.Module{
 
 The Nil Inhibitor has no fields, and no response.
 
+### Possible Use Cases
+It's fairly self-explanatory, it makes the entire module accessible for everyone. Any kind of general commands, !ping, !info, !help, etc will all be perfectly fine using a Nil Inhibitor.
+
 ## Role Inhibitor
 The Role Inhibitor restricts modules based on a role. When added to a module, all commands added to the module will require the given role in order to be executed. 
 
