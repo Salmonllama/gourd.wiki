@@ -6,11 +6,11 @@ Most inhibitors require a Value and Response to work correctly.
 * The Response field is optional. If it is set, the given interface will be sent when the command gets inhibited, or when the user who invoked the command does not have the required access. It is compatible with any interface that Disgord's SendMsg() uses. (strings, embeds, files, etc)  
 
 Currently there are 5 module inhibitors:
-* Nil Inhibitor
-* Role Inhibitor
-* Permission Inhibitor
-* Keyword Inhibitor
-* Owner Inhibitor
+* [Nil Inhibitor](https://github.com/Salmonllama/Gourd/wiki/Understanding-Inhibitors#nil-inhibitor)
+* [Role Inhibitor](https://github.com/Salmonllama/Gourd/wiki/Understanding-Inhibitors#role-inhibitor)
+* [Permission Inhibitor](https://github.com/Salmonllama/Gourd/wiki/Understanding-Inhibitors#permission-inhibitor)
+* [Keyword Inhibitor](https://github.com/Salmonllama/Gourd/wiki/Understanding-Inhibitors#keyword-inhibitor)
+* [Owner Inhibitor](https://github.com/Salmonllama/Gourd/wiki/Understanding-Inhibitors#keyword-inhibitor)
 
 
 ## Nil Inhibitor
