@@ -16,7 +16,7 @@ Currently there are 5 module inhibitors:
 
 
 ## Nil Inhibitor
-The NilInhibitor is the most straightforward of all inhibitors. If a Nil Inhibitor is added to a module, the module will not require any special permissions or roles to access. Furthermore, all modules initialized through `gourd.NewModule()` are automatically given a Nil Inhibitor, and can be overwritten later if desired.
+The Nil Inhibitor is the most straightforward of all inhibitors. If a Nil Inhibitor is added to a module, the module will not require any special permissions or roles to access. Furthermore, all modules initialized through `gourd.NewModule()` are automatically given a Nil Inhibitor, and can be overwritten later if desired.
 
 ### Adding a Nil Inhibitor to a module:
 ```go
