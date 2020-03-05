@@ -1,7 +1,7 @@
 # What the heck is an inhibitor??
 Inhibitors are one of the most unique features of Gourd. Instead of simply assigning a role or a permission to each command and calling it a day, Gourd has a fully-involved Inhibitor system that can account for every type of restriction. (If I missed one, feel free to make an issue or reach out to me on Discord).
 
-Inhibitors restrict command usage on a per-module basis. Adding an inhibitor to a module will prevent any of the modules commands from executing unless the inhibitor's condition is met. This can include restricting a module to a certain role, discord permission, or keyword (more on this later). Read on for specifics and use-cases.
+Inhibitors restrict command usage on a per-module basis. Adding an inhibitor to a module will prevent any of the module's commands from executing unless the inhibitor's condition is met. This can include restricting a module to a certain role, discord permission, or keyword (more on this later). Read on for specifics and use-cases.
 
 Most inhibitors require a Value and Response to work correctly.
 * The Value field is used in inhibitors that need an additional value, such as role IDs, or permissions required.
