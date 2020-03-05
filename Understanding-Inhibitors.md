@@ -32,6 +32,28 @@ TestModule := &gourd.Module{
 The Nil Inhibitor has no fields, and no response.
 
 ## Role Inhibitor
+The Role Inhibitor inhibits modules based on a role. When added to a module, all commands added to the module will require the given role in order to be executed. 
+
+### Adding a Role Inhibitor to a module:
+```go
+TestModule := gourd.NewModule("Test")
+inhibitor := gourd.RoleInhibitor{
+    Value: "440952231609761793", // The ID of the role, as a string. Not the snowflake.
+    Response: "You do not have the role required to use this command!",
+}
+TestModule.SetInhibitor(inhibitor)
+
+// Alternate method, without using NewModule()
+TestModule := &gourd.Module{
+    Name: "Test",
+    Inhibitor: gourd.RoleInhibitor{
+        Value: "440952231609761793", // The ID of the role, as a string. Not the snowflake.
+        Response: "You do not have the role required to use this command!",
+    },
+}
+```
+
+The Role Inhibitor requires the Value field to work correctly. The Value field should be the ID of the role the module is to be restricted to. If the user does not have the role, then the command will be inhibited and the Response (if not nil) will be sent.
 
 ## Permission Inhibitor
 
