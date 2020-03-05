@@ -38,7 +38,7 @@ The Role Inhibitor inhibits modules based on a role. When added to a module, all
 ```go
 TestModule := gourd.NewModule("Test")
 inhibitor := gourd.RoleInhibitor{
-    Value: "440952231609761793", // The ID of the role, as a string. Not the snowflake.
+    Value: "440952231609761793", // The string ID of the role, not the snowflake.
     Response: "You do not have the role required to use this command!",
 }
 TestModule.SetInhibitor(inhibitor)
