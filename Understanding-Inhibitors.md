@@ -47,7 +47,7 @@ TestModule.SetInhibitor(inhibitor)
 TestModule := &gourd.Module{
     Name: "Test",
     Inhibitor: gourd.RoleInhibitor{
-        Value: "440952231609761793", // The ID of the role, as a string. Not the snowflake.
+        Value: "440952231609761793", // The string ID of the role, not the snowflake.
         Response: "You do not have the role required to use this command!",
     },
 }
