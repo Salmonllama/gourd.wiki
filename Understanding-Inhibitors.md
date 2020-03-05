@@ -1,6 +1,8 @@
 # What the heck is an inhibitor??
 Inhibitors are one of the most unique features of Gourd. Instead of simply assigning a role or a permission to each command and calling it a day, Gourd has a fully-involved Inhibitor system that can account for every type of restriction. (If I missed one, feel free to make an issue or reach out to me on Discord).
 
+Inhibitors restrict command usage on a per-module basis. Adding an inhibitor to a module will prevent any of the modules commands from executing unless the inhibitor's condition is met. This can include restricting a module to a certain role, discord permission, or keyword (more on this later). Read on for specifics and use-cases.
+
 Most inhibitors require a Value and Response to work correctly.
 * The Value field is used in inhibitors that need an additional value, such as role IDs, or permissions required.
 * The Response field is optional. If it is set, the given interface will be sent when the command gets inhibited, or when the user who invoked the command does not have the required access. It is compatible with any interface that Disgord's SendMsg() uses. (strings, embeds, files, etc)  
@@ -32,7 +34,7 @@ TestModule := &gourd.Module{
 The Nil Inhibitor has no fields, and no response.
 
 ## Role Inhibitor
-The Role Inhibitor inhibits modules based on a role. When added to a module, all commands added to the module will require the given role in order to be executed. 
+The Role Inhibitor restricts modules based on a role. When added to a module, all commands added to the module will require the given role in order to be executed. 
 
 ### Adding a Role Inhibitor to a module:
 ```go
@@ -56,6 +58,7 @@ TestModule := &gourd.Module{
 The Role Inhibitor requires the Value field to work correctly. The Value field should be the ID of the role the module is to be restricted to. If the user does not have the role, then the command will be inhibited and the Response (if not nil) will be sent.
 
 ## Permission Inhibitor
+The Permission Inhibitor restricts modules based on Discord's built-in permissions. 
 
 ## Keyword Inhibitor
 
