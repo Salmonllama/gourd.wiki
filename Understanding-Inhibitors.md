@@ -72,7 +72,7 @@ The Permission Inhibitor restricts modules based on Discord's built-in permissio
 ```go
 TestModule := gourd.NewModule("Test")
 inhibitor := gourd.PermissionInhibitor{
-    Value: disgord.PermissionAdministrator, // It is preferred to use disgord's permission structs, but an int will work
+    Value: disgord.PermissionAdministrator, // It is preferred to use disgord's permission structs, but an int will work.
     Response: "You do not have the permission to use this command!",
 }
 TestModule.SetInhibitor(inhibitor)
@@ -80,9 +80,9 @@ TestModule.SetInhibitor(inhibitor)
 // Alternate method, without using NewModule()
 TestModule := &gourd.Module{
     Name: "Test",
-    Inhibitor: gourd.RoleInhibitor{
-        Value: "440952231609761793", // The string ID of the role, not the snowflake.
-        Response: "You do not have the role required to use this command!",
+    Inhibitor: gourd.PermissionInhibitor{
+        Value: disgord.PermissionAdministrator,
+        Response: "You do not have the permission to use this command!",
     },
 }
 ```
