@@ -60,7 +60,7 @@ TestModule := &gourd.Module{
 
 The Role Inhibitor requires the Value field to work correctly. The Value field should be the ID of the role the module is to be restricted to. If the user does not have the role, then the command will be inhibited and the Response (if not nil) will be sent.
 
-Role Inhibitors only work in 
+Role Inhibitors only work inside a server, as a user cannot have a role outside a server. 
 
 ### Possible Use Cases
 The Role Inhibitor is best used when it is necessary to restrict management duties within a server. For example, you may have a bot that takes reports or suggestions from users and funnels them into a staff-only area, but you also want certain staff members to be able to reply to or manage these reports.
