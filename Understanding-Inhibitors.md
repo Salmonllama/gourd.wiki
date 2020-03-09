@@ -66,7 +66,30 @@ Role Inhibitors only work in
 The Role Inhibitor is best used when it is necessary to restrict management duties within a server. For example, you may have a bot that takes reports or suggestions from users and funnels them into a staff-only area, but you also want certain staff members to be able to reply to or manage these reports.
 
 ## Permission Inhibitor
-The Permission Inhibitor restricts modules based on Discord's built-in permissions. When added to a module, the module's commands will be restricted only to those users who have 
+The Permission Inhibitor restricts modules based on Discord's built-in permissions. When added to a module, the module's commands will be restricted only to those users who have the given Discord permission. 
+
+### Adding a Permission Inhibitor to a module:
+```go
+TestModule := gourd.NewModule("Test")
+inhibitor := gourd.PermissionInhibitor{
+    Value: disgord.PermissionAdministrator, // It is preferred to use disgord's permission structs, but an int will work
+    Response: "You do not have the permission to use this command!",
+}
+TestModule.SetInhibitor(inhibitor)
+
+// Alternate method, without using NewModule()
+TestModule := &gourd.Module{
+    Name: "Test",
+    Inhibitor: gourd.RoleInhibitor{
+        Value: "440952231609761793", // The string ID of the role, not the snowflake.
+        Response: "You do not have the role required to use this command!",
+    },
+}
+```
+
+The Permission Inhibitor requires a Value to work correctly. Value should be a disgord.PermissionSomething, but using an integer in place of this will work, as long as it corresponds to a Discord permission.
+
+Permission Inhibitors will only work from within a server, as users cannot have permissions outside of a server. 
 
 ## Keyword Inhibitor
 
